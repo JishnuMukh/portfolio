@@ -31,6 +31,7 @@ for (const layout of layouts) {
         const name = page.getByRole("heading", { level: 1, name: "Jishnu Mukherjee" });
         await expect(name).toBeInViewport();
         await expect(page.getByText("looking for an AI automation internship").first()).toBeInViewport();
+        await expect(page.getByText("I'm planning an AI agent that triages customer requests")).toBeInViewport();
         await noSidewaysScroll(page);
       }
     });
@@ -43,7 +44,10 @@ for (const layout of layouts) {
       await expect(card.getByText("My part", { exact: true })).toBeVisible();
       await expect(card.getByText("My teammate's part", { exact: true })).toBeVisible();
       await expect(card.getByText("In progress.")).toBeVisible();
-      await expect(card.getByRole("link", { name: "Code" })).toHaveAttribute("href", GROUP_REPO);
+      const code = card.getByRole("link", { name: "Code" });
+      await expect(code).toHaveAttribute("href", GROUP_REPO);
+      const box = await code.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(40);
       await page.getByRole("link", { name: "View projects" }).click();
       await expect(page.locator("#projects")).toBeInViewport();
     });
