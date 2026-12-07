@@ -1,0 +1,235 @@
+/**
+ * All site content lives here, so Layout A and Layout B always show the same
+ * words. Only the order of the sections changes between the two layouts.
+ */
+
+export const site = {
+  name: "Jishnu Mukherjee",
+  role: "First-year Enterprise AI student at NJIT, looking for an AI automation internship",
+  location: "Newark, NJ",
+  email: "jishnu.mukherjee164@gmail.com",
+  github: "https://github.com/JishnuMukh",
+  linkedin: "https://www.linkedin.com/in/jishnumukh/",
+  repos: {
+    portfolio: "https://github.com/JishnuMukh/portfolio",
+    tshirt: "https://github.com/JishnuMukh/IS117-brand-studio",
+    group: "https://github.com/JishnuMukh/IS117-group-business",
+  },
+};
+
+export const about = {
+  paragraphs: [
+    "I study Enterprise AI at the New Jersey Institute of Technology. I am interested in how data and AI help people make better decisions, faster.",
+    "Before NJIT, I was Vice President of FRC Team 75 RoboRaiders. There I built a data-driven picklist process that cut match-strategy turnaround from 45 minutes to under 2.5 minutes. The full list is on my résumé.",
+    "I want an AI automation internship where I can learn from experienced people while building tools that a team actually uses.",
+  ],
+  interests: ["Enterprise AI", "Data analytics", "Machine learning", "Robotics", "STEM outreach"],
+  planned: {
+    label: "Planned, not built yet",
+    text: "A workflow I want to build: an agent that triages customer requests, checks business records, proposes a fix for a person to approve, and is tested for accuracy. It is in the planning stage and there is no code yet.",
+  },
+};
+
+export type Fact = { label: string; lines: string[] };
+export type CardLink = { label: string; href: string; hint: string };
+export type CaseStudy = {
+  id: string;
+  title: string;
+  kind: string;
+  status: string;
+  facts: Fact[];
+  links: CardLink[];
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "tshirt",
+    title: "Staple Cut T-shirt store",
+    kind: "Course project (IS117), individual",
+    status:
+      "Finished and published: both versions are live and the demo checkout works. A classmate retry and my final choice between the versions are still waiting.",
+    facts: [
+      {
+        label: "Who it was for",
+        lines: [
+          "People who wear a plain tee on frequent casual days. Staple Cut is a labeled concept store, not a real shop.",
+        ],
+      },
+      {
+        label: "Task",
+        lines: [
+          "Choose a size, add shirts to a demo bag, place a demo order, and find the same order again after reloading.",
+        ],
+      },
+      {
+        label: "Two options and my choice",
+        lines: [
+          "Version A opens with everyday situations the shopper already lives. Version B opens with the price, the sizes and a free checklist.",
+          "A classmate found B easier because the price and sizes come first. My final choice is not made yet: Version A stays the home page until the classmate retries.",
+        ],
+      },
+      {
+        label: "What I built",
+        lines: [
+          "The two store pages, the shared demo bag, the demo order saved in the browser, and the order history. The code and its commits are in the repository. Tool use is noted once in the repository record.",
+        ],
+      },
+      {
+        label: "What I checked",
+        lines: [
+          "Same task in both versions: choose M, add two, place the order, reload, and find the same reference and the $56 total. A quantity of 0, 11 or nothing is refused. An automated accessibility scan and a 375 px width check passed in both.",
+        ],
+      },
+      {
+        label: "What peer feedback changed",
+        lines: [
+          "A classmate had to guess how to add two shirts, so both versions now have a quantity box (1 to 10) and an added message next to the button.",
+        ],
+      },
+      {
+        label: "Finished and planned",
+        lines: [
+          "Finished: both versions, the demo checkout, the order history and the automated checks.",
+          "Planned: the classmate retry, my final choice, hand checks on a phone and with the keyboard only, and a fit guide.",
+        ],
+      },
+    ],
+    links: [
+      { label: "Live Version A", href: "https://jishnumukh.github.io/IS117-brand-studio/", hint: "everyday life first" },
+      {
+        label: "Live Version B",
+        href: "https://jishnumukh.github.io/IS117-brand-studio/version-b.html",
+        hint: "facts first",
+      },
+      { label: "Code", href: "https://github.com/JishnuMukh/IS117-brand-studio", hint: "T-shirt repository" },
+      {
+        label: "Build record",
+        href: "https://github.com/JishnuMukh/IS117-brand-studio/blob/main/docs/research.md#build-ab",
+        hint: "checks and classmate feedback",
+      },
+    ],
+  },
+  {
+    id: "group",
+    title: "Student tutoring booking",
+    kind: "Course project (IS117), two-person team",
+    status:
+      "In progress. There is no website yet. The work so far is a draft research record in a shared repository.",
+    facts: [
+      {
+        label: "Goal",
+        lines: [
+          "Help a student book one tutoring session without guessing the price or the open times first. The team chose to show tutors, open times and the session price together (agreed 2026-12-03).",
+        ],
+      },
+      {
+        label: "My part",
+        lines: [
+          "I created the repository and invited my teammate.",
+          "I directed the research on three reference sites and wrote the first draft.",
+          "On 2026-12-03 I checked the three references against the live pages, reviewed my teammate's request about one reference (issue #2) and opened issue #5 asking for a review of another.",
+        ],
+      },
+      {
+        label: "My teammate's part",
+        lines: [
+          "Listed separately in the Contributions table of the group record: a check of one reference page on 2026-11-30 and input on the chosen direction.",
+        ],
+      },
+      {
+        label: "Finished and planned",
+        lines: [
+          "Finished: the draft record with three dated sources, my recheck of them, and two review requests.",
+          "Planned, not started: the team's response to each review, a tutor page that shows open times and the price, and a check that a reviewer finds both within 30 seconds.",
+        ],
+      },
+    ],
+    links: [
+      { label: "Code", href: "https://github.com/JishnuMukh/IS117-group-business", hint: "group repository" },
+      {
+        label: "Group record",
+        href: "https://github.com/JishnuMukh/IS117-group-business/blob/main/docs/research.md",
+        hint: "research draft and contributions",
+      },
+    ],
+  },
+];
+
+export const resume = {
+  updated: "Draft, December 2026",
+  education: [
+    {
+      org: "New Jersey Institute of Technology (NJIT)",
+      place: "Newark, NJ",
+      lines: ["Bachelor of Science in Enterprise AI, expected May 2030"],
+    },
+    { org: "Hillsborough High School", place: "Hillsborough, NJ", lines: ["Graduated June 2026"] },
+  ],
+  experience: [
+    {
+      org: "FRC Team 75 RoboRaiders",
+      place: "Hillsborough, NJ",
+      role: "Vice President",
+      dates: "2025 to 2026",
+      lines: [
+        "Built a data-driven picklist process for alliance selection that cut match-strategy turnaround from 45 minutes to under 2.5 minutes, contributing to the Montgomery District Event Championship.",
+        "Co-organized STEM workshops and led robot demonstrations at community outreach events, reaching hundreds of local students and logging 250+ service hours.",
+      ],
+    },
+    {
+      org: "FRC Team 75 RoboRaiders",
+      place: "Hillsborough, NJ",
+      role: "Strategy Manager",
+      dates: "2023 to 2024",
+      lines: [
+        "Shaped competition strategy through scouting, match preparation, team coordination and strategic decision-making.",
+        "Mentored students and led robot demonstrations at STEM outreach and community events, logging 250+ service hours.",
+      ],
+    },
+    {
+      org: "FTC Team 22126 RoboRaiders",
+      place: "Hillsborough, NJ",
+      role: "Strategy Manager",
+      dates: "2022 to 2024",
+      lines: ["Led strategy and scouting across three seasons, coordinating competition preparation and team activities."],
+    },
+    {
+      org: "NJIT Career Fair",
+      place: "Newark, NJ",
+      role: "Volunteer",
+      dates: "",
+      lines: ["Handled event operations and attendee support for the NJIT Career Fair."],
+    },
+  ],
+  projects: [
+    {
+      title: "Robotics Scouting Application",
+      tech: "JavaScript, Expo, Python, pandas, TensorFlow, Google Sheets",
+      lines: [
+        "Designed the interface and built the JavaScript front end, Expo app and Python backend pipeline for a mobile scouting app processing 600+ real-time match data points per competition.",
+        "Built Python data-cleaning and pipeline-debugging scripts that cut data-entry errors from 25% to under 2% across about 600 match entries per event.",
+        "Coordinated scouting-data collection across about 100 team members and trained a model on the data with pandas and TensorFlow.",
+        "Analyzed robot-capability data to drive match planning, performance comparisons and alliance-selection decisions.",
+      ],
+    },
+    {
+      title: "The Last 1% (hackathon)",
+      tech: "Python",
+      lines: [
+        "Built core feature logic and fixed UI bugs for a team-built web game.",
+        "Co-designed a smartphone-survival game in which app usage, notifications, time and player choices drive battery state and game outcomes.",
+      ],
+    },
+  ],
+  awards: [
+    {
+      year: "2025",
+      text: "FRC Team 75: FIRST Championship Curie Division Gracious Professionalism Award; Seneca District FIRST Impact Award; Montgomery District Event Winner and Autonomous Award; Team Sustainability Award.",
+    },
+    { year: "2024", text: "FRC Team 75: Mt. Olive District Engineering Inspiration Award." },
+    {
+      year: "2023",
+      text: "FRC Team 75: Montgomery District Impact Award; Mt. Olive District Engineering Inspiration Award.",
+    },
+  ],
+};
