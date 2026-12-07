@@ -1,5 +1,5 @@
 import { Portfolio } from "@/components/Portfolio";
 
 export default function Home() {
-  return <Portfolio layout="b" />;
+  return <Portfolio layout="a" />;
 }

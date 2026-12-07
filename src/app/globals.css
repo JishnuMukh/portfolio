@@ -112,12 +112,14 @@ h3 {
 }
 
 .link-list a,
-.card-links a {
+.card-links a,
+.header-links a {
   display: inline-block;
   padding: 0.6rem 0;
 }
 
 .site-header nav ul,
+.header-links,
 .link-list,
 .card-links,
 .chips {
@@ -126,10 +128,15 @@ h3 {
   padding: 0;
 }
 
-.site-header nav ul {
+.site-header nav ul,
+.header-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0.25rem 1.25rem;
+}
+
+.header-links {
+  margin-bottom: 0.5rem;
 }
 
 .site-header nav a {
@@ -229,9 +236,9 @@ h3 {
 }
 
 .card-links {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .resume .entry {
