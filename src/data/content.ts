@@ -49,7 +49,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Staple Cut T-shirt store",
     kind: "Course project (IS117), individual",
     status:
-      "Finished and published: both versions are live and the demo checkout works. A classmate retry and my final choice between the versions are still waiting.",
+      "Finished and published: both versions are live and the demo checkout works. A classmate retried my first fixes. The retry of my newest fix, removing one shirt from the bag, is still waiting.",
     facts: [
       {
         label: "Who it was for",
@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Two options and my choice",
         lines: [
           "Version A opens with everyday situations the shopper already lives. Version B opens with the price, the sizes and a free checklist.",
-          "A classmate found B easier because the price and sizes come first. My final choice is not made yet: Version A stays the home page until the classmate retries.",
+          "A classmate found B easier in both rounds because the price and sizes come first. My final choice is Version B. The store's home page still shows Version A for now.",
         ],
       },
       {
@@ -79,20 +79,20 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "What I checked",
         lines: [
-          "Same task in both versions: choose M, add two, place the order, reload, and find the same reference and the $56 total. A quantity of 0, 11 or nothing is refused. An automated accessibility scan and a 375 px width check passed in both.",
+          "Same task in both versions: choose M, add two, place the order, reload, and find the same reference and the $56 total. A quantity of 0, 11 or nothing is refused, and removing one shirt keeps the bag, the total and the saved order matching. An automated accessibility scan and a 375 px width check passed in both.",
         ],
       },
       {
         label: "What peer feedback changed",
         lines: [
-          "A classmate had to guess how to add two shirts, so both versions now have a quantity box (1 to 10) and an added message next to the button.",
+          "A classmate had to guess how to add two shirts, so both versions now have a quantity box (1 to 10) and an added message next to the button. On the retry they said it was much clearer but could not change the bag, so each line in the bag now has a Remove one button.",
         ],
       },
       {
         label: "Finished and planned",
         lines: [
           "Finished: both versions, the demo checkout, the order history and the automated checks.",
-          "Planned: the classmate retry, my final choice, hand checks on a phone and with the keyboard only, and a fit guide.",
+          "Planned: the classmate retry of the Remove one button, making Version B the home page, hand checks on a phone and with the keyboard only, and a fit guide.",
         ],
       },
     ],
