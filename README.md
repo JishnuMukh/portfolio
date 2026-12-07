@@ -2,13 +2,13 @@
 
 My career portfolio for IS117, Intro to Website Development, at NJIT.
 
-**Status:** Build A/B. Both layouts are built and published on GitHub Pages. The group project is still in progress and is labeled that way on the site.
+**Status:** Improve. Both layouts are built and published on GitHub Pages, and Layout A is the home page. The group project is still in progress and is labeled that way on the site.
 
 ## Live versions
 
-- **Layout B, About first** (home page): https://jishnumukh.github.io/portfolio/
-- **Layout A, projects first:** https://jishnumukh.github.io/portfolio/layout-a/
-- **Layout B, direct link:** https://jishnumukh.github.io/portfolio/layout-b/
+- **Layout A, projects first** (home page): https://jishnumukh.github.io/portfolio/
+- **Layout A, direct link:** https://jishnumukh.github.io/portfolio/layout-a/
+- **Layout B, About first:** https://jishnumukh.github.io/portfolio/layout-b/
 - **Résumé (web draft):** https://jishnumukh.github.io/portfolio/resume/
 
 ## Records and related repositories

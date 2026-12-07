@@ -129,7 +129,7 @@ Tool use for this build is covered by the single use note at the top of this fil
 
 ### Live versions
 
-- **Layout B, About first** (my planned choice, and the home page for now): https://jishnumukh.github.io/portfolio/
+- **Layout B, About first** (my planned choice, and the home page when this was recorded; see Improve): https://jishnumukh.github.io/portfolio/
 - **Layout A, projects first:** https://jishnumukh.github.io/portfolio/layout-a/
 - **Layout B, direct link:** https://jishnumukh.github.io/portfolio/layout-b/
 - **Résumé (web draft):** https://jishnumukh.github.io/portfolio/resume/
@@ -249,7 +249,7 @@ The full report as received:
 
 ### Which layout I would use
 
-**Layout A (projects first).** In the Plan I chose B. Both layouts pass every check, so the function does not separate them. What separates them is what the reader meets first. In my local run the first project card starts about 475 px down on a laptop (1280x800) and 763 px on a phone (375x667) in Layout A, and about 1243 px and 1910 px in Layout B. The reviewer measured projects at 1099 px in B, and found A easier because the projects are the first thing they could judge. The cost of A is that the résumé and profiles sit far down the page (about 3106 px for the reviewer), so I will add short résumé, GitHub and LinkedIn links to the header in Improve Portfolio. B's advantage, role and plan first, is already in the header of both layouts as one sentence. The home page still serves Layout B until that change, and Layout A stays at `/layout-a/`.
+**Layout A (projects first).** In the Plan I chose B. Both layouts pass every check, so the function does not separate them. What separates them is what the reader meets first. In my local run the first project card starts about 475 px down on a laptop (1280x800) and 763 px on a phone (375x667) in Layout A, and about 1243 px and 1910 px in Layout B. The reviewer measured projects at 1099 px in B, and found A easier because the projects are the first thing they could judge. The cost of A is that the résumé and profiles sit far down the page (about 3106 px for the reviewer), so I will add short résumé, GitHub and LinkedIn links to the header in Improve Portfolio. B's advantage, role and plan first, is already in the header of both layouts as one sentence. When this was recorded the home page served Layout B. The Improve section below records the change that made Layout A the home page.
 
 ### Known limits
 
@@ -259,3 +259,67 @@ The full report as received:
 - The accessibility scan is automatic and does not replace a hand check with a keyboard and a screen reader. I have not yet tested on a real phone by hand.
 - External links (GitHub, LinkedIn, the T-shirt site) were checked on 2026-12-07, not on every build, so one could break later.
 - The résumé page is a draft and has no PDF copy yet.
+
+## Improve
+
+**Status: Improve, 2026-12-07. I will use Layout A (projects first), and it is now the home page. Three changes from the walkthrough are built, tested and published. The reviewer's retry is waiting.**
+
+Both live layouts, the repository, the setup and the earlier checks are in [Build A/B](#build-ab) above. This section adds only what changed since.
+
+### Live versions
+
+- **Home page, now Layout A (projects first):** https://jishnumukh.github.io/portfolio/
+- **Layout A, direct link:** https://jishnumukh.github.io/portfolio/layout-a/
+- **Layout B (About first), kept for comparison:** https://jishnumukh.github.io/portfolio/layout-b/
+- **Résumé (web draft):** https://jishnumukh.github.io/portfolio/resume/
+- **Repository:** https://github.com/JishnuMukh/portfolio
+- **Group project case study** (still the same link, labeled in progress): https://github.com/JishnuMukh/IS117-group-business
+
+### Layout I will use
+
+**Layout A.** The reviewer found it easier, and both layouts pass every check, so the deciding fact is what a reader meets first: in A the first project starts about 530 px down on a laptop and 809 px on a phone, and in B about 1297 px and 1957 px (my local run, 2026-12-07). The weak spot of A was the résumé, far down the page. The header links below fix that, so A no longer loses what B had. The Plan chose B to put my role and plan first, and both layouts already show that as one sentence in the header.
+
+### What the reviewer saw
+
+The reviewer's report and my decisions are in [Walkthrough report and my decisions](#walkthrough-report-and-my-decisions). In short: they found both case studies, my part, the résumé and the profiles in both layouts, and hesitated at four things. There is no GitHub issue for this feedback: it reached me as a message that I pasted into the record, so the commits below do not link an issue number.
+
+### What I changed
+
+1. **Résumé, GitHub and LinkedIn links in the header (both layouts).** Fixes "the résumé is about 3106 px down in Layout A". They sit under the planned-workflow sentence, so they are in the first screen on a laptop and a phone.
+2. **Each case-study card shows its links first (both layouts).** Fixes "Code is at the bottom of a long card". The Code and record links now come right after the status line, before the write-up.
+3. **Layout A is the home page.** Fixes "Layout B pushes Projects below the fold". Layout B stays at `/layout-b/` and each page links to the other.
+4. **The T-shirt card now matches its record.** I checked the cards against my records and found the T-shirt card still said the classmate retry and my final choice were waiting. It now says the classmate retried the first fixes, my final choice is Version B, and the retry of the Remove one button is waiting.
+
+Commits: d601ceb "Add quick links to the header and move card links above the write-up", 5f3596f "Make Layout A the home page and style the header links", 4009af5 "Update the T-shirt card with the retry, final choice and Remove one button", f2274b9 "Test the header quick links, card link order and Layout A home page".
+
+### What I left alone
+
+- **Layout-switch banner and "Planned, no code yet."**: still investigating. The banner exists so both layouts can be compared. When the reviewer has retried and I no longer need the comparison, I will move the switch link to the footer. I keep the "planned" label, because the Plan says planned work must be labeled.
+- **PDF résumé**: later. My existing PDF has a phone number I do not publish.
+- **Robotics Scouting Application and The Last 1% as projects**: declined for now, as recorded in the decisions above.
+
+### Checks after the changes
+
+Same checks in both layouts, run 2026-12-07. The "Check and publish" workflow run for commit f2274b9 [passed](https://github.com/JishnuMukh/portfolio/actions): the Next.js build, 27 browser tests and the accessibility scan, then it published. I also opened the live pages.
+
+| Check | Layout A | Layout B |
+| ----- | -------- | -------- |
+| Résumé, GitHub and LinkedIn links are in the first screen at 1280x800 and 375x667, point to the right addresses, and there is no sideways scrolling | Passed (CI) | Passed (CI) |
+| Each card's links come before its write-up | Passed (CI) | Passed (CI) |
+| The home page is Layout A and the switch links work | Passed (CI) | |
+| Earlier checks: S1 to S4, section order, privacy, phone width, keyboard, same case-study text, résumé page, accessibility scan | Passed (CI) | Passed (CI) |
+| Live pages: home page shows Layout A, header links at the top of the page, Code links above the write-up, résumé page opens | Passed (live) | Passed (live) |
+
+On the live home page the header links start 254 px from the top, and the "Résumé and profiles" section is still far down (about 3293 px), which is why the header links matter. Dates and claims: the group card still says "In progress" and shows no website, my part matches the group repository's Contributions table, and the T-shirt card now matches its record. External links open: both repositories and both records (checked 2026-12-07), and my GitHub and LinkedIn profiles are my real pages. My career reflection stays in Canvas and is not on the site. I have not yet tested by hand on a real phone.
+
+### Retry
+
+**Waiting.** I will ask the same reviewer to repeat the walkthrough on the live home page without help: name my target role, find both case studies, find what I built in the group project, find my résumé, open both profiles, and find all three repositories. If they do not reply I will record my request here and contact Professor Williams.
+
+| Field | Record |
+| ----- | ------ |
+| Request sent | Waiting |
+| Retry result | Waiting |
+| What I will change if they hesitate | Waiting |
+
+When the group project is finished I will update the same case-study card and link, and note it here.
