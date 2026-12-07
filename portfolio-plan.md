@@ -123,13 +123,13 @@ Ask a classmate: "Pick one story. Explain it back to me, then tell me how you wo
 
 ## Build A/B
 
-**Status: Build A/B, 2026-12-07. Both layouts are built and pushed. Publishing on GitHub Pages is waiting on a GitHub Actions outage. The group project is still in progress and is labeled that way on the site. A classmate walkthrough of both layouts is still waiting.**
+**Status: Build A/B, 2026-12-07. Both layouts are built, checked and published on GitHub Pages. The group project is still in progress and is labeled that way on the site. A walkthrough report of both layouts came back on 2026-12-07 and is recorded below with my decisions. The retry is waiting until I make the changes in Improve Portfolio.**
 
 Tool use for this build is covered by the single use note at the top of this file and is not repeated here.
 
 ### Live versions
 
-- **Layout B, About first** (my planned choice, and the home page): https://jishnumukh.github.io/portfolio/
+- **Layout B, About first** (my planned choice, and the home page for now): https://jishnumukh.github.io/portfolio/
 - **Layout A, projects first:** https://jishnumukh.github.io/portfolio/layout-a/
 - **Layout B, direct link:** https://jishnumukh.github.io/portfolio/layout-b/
 - **Résumé (web draft):** https://jishnumukh.github.io/portfolio/resume/
@@ -177,51 +177,85 @@ Both pages are built from the same component and the same content file, so only 
 
 ### Check results: same checks in both layouts
 
-Same checks run against `/layout-a/` and `/layout-b/`, taken from the Plan's stories S1 to S4 plus order, privacy, phone width, keyboard and accessibility. Run on 2026-12-07. **The GitHub Actions service had an outage on this date, so the real Next.js build, the automatic accessibility scan and the live-page check are still waiting** (see "Known limits"). The rows below record the browser run I could do here: the same pages rendered from the same source, with all 23 browser tests passing in Chrome. That run did not execute the accessibility scan.
+Same checks run against `/layout-a/` and `/layout-b/`, taken from the Plan's stories S1 to S4 plus order, privacy, phone width, keyboard and accessibility. Run on 2026-12-07. GitHub Actions had an outage earlier that day, so I first ran the browser tests on my own computer against the same pages rendered from the same source (23 tests passing in Chrome, no accessibility scan). When Actions came back, the "Check and publish" run [#6](https://github.com/JishnuMukh/portfolio/actions/runs/47903781360) on commit 50121ee passed: the real Next.js build, all the browser tests and the automatic accessibility scan, then the publish job deployed the site.
 
 | Check                                                                                                  | Layout A                  | Layout B                  |
 | ------------------------------------------------------------------------------------------------------ | ------------------------- | ------------------------- |
-| S1: name, role and the planned-workflow sentence are readable without scrolling at 1280x800 and 375x667 | Passed (local browser run) | Passed (local browser run) |
-| S2: group card has "My part" apart from my teammate's; "Code" link goes to the group repository and is at least 40 px tall; "View projects" jumps to the projects | Passed (local browser run) | Passed (local browser run) |
-| S3: T-shirt card shows who it was for, the task, the two options and my choice, what I checked with the $56 result, what feedback changed, finished and planned, and both live links and the code link | Passed (local browser run) | Passed (local browser run) |
-| S4: résumé, GitHub and LinkedIn links are present with the right addresses, and the résumé page opens | Passed (local browser run) | Passed (local browser run) |
-| Section order matches the layout                                                                       | Passed (local browser run) | Passed (local browser run) |
-| No phone number and no private reflection on the page                                                  | Passed (local browser run) | Passed (local browser run) |
-| 375 px wide: no sideways scrolling                                                                     | Passed (local browser run) | Passed (local browser run) |
-| Keyboard: the skip link is first, it moves focus to the main content, and the layout switch is next    | Passed (local browser run) | Passed (local browser run) |
+| S1: name, role and the planned-workflow sentence are readable without scrolling at 1280x800 and 375x667 | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
+| S2: group card has "My part" apart from my teammate's; "Code" link goes to the group repository and is at least 40 px tall; "View projects" jumps to the projects | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
+| S3: T-shirt card shows who it was for, the task, the two options and my choice, what I checked with the $56 result, what feedback changed, finished and planned, and both live links and the code link | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
+| S4: résumé, GitHub and LinkedIn links are present with the right addresses, and the résumé page opens | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
+| Section order matches the layout                                                                       | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
+| No phone number and no private reflection on the page                                                  | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
+| 375 px wide: no sideways scrolling                                                                     | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
+| Keyboard: the skip link is first, it moves focus to the main content, and the layout switch is next    | Passed (local run, then CI #6) | Passed (local run, then CI #6) |
 | Same case-study text and links in both layouts                                                         | Passed (one test compares both) |                           |
-| Résumé page: no sideways scrolling at 375 px and no phone number                                       | Passed (local browser run) |                           |
-| Automatic accessibility scan                                                                           | Waiting (needs the CI run) | Waiting (needs the CI run) |
-| Next.js static build                                                                                   | Waiting (needs the CI run) | Waiting (needs the CI run) |
-| Live page opens and the links work on GitHub Pages                                                     | Waiting                   | Waiting                   |
+| Résumé page: no sideways scrolling at 375 px and no phone number                                       | Passed (local run, then CI #6) |                           |
+| Automatic accessibility scan                                                                           | Passed (CI #6)            | Passed (CI #6)            |
+| Next.js static build                                                                                   | Passed (CI #6)            | Passed (CI #6)            |
+| Live page opens and the links work on GitHub Pages                                                     | Passed (2026-12-07)       | Passed (2026-12-07)       |
 
-The T-shirt and group links on the site are the same ones recorded in those repositories. I opened my GitHub profile and my LinkedIn profile in a browser on 2026-12-07 and both are my real pages.
+After publishing I opened all four live pages (`/`, `/layout-a/`, `/layout-b/`, `/resume/`) and checked their links. The T-shirt live versions A and B, both case-study records and the group repository open, and my GitHub and LinkedIn profiles are my real pages. The résumé page has no phone number.
 
-### Classmate walkthrough
+### Walkthrough report and my decisions
 
-| Field                                                  | Record                                                                                                                                                                       |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Reviewer and date                                      | Waiting: no classmate has done the walkthrough yet.                                                                                                                          |
-| What I will ask                                        | Without my help, find both projects, find my part of the group project, find my résumé, then open my GitHub and LinkedIn profiles and the code for each project. Do this in both layouts and say where you hesitated. |
-| Where they hesitated                                   | Waiting                                                                                                                                                                      |
-| What they looked for and could not find                | Waiting                                                                                                                                                                      |
-| Which layout felt easier                               | Waiting                                                                                                                                                                      |
-| My decision (fix, investigate, later, decline) and why | Waiting                                                                                                                                                                      |
-| Change to this plan (issue and commit or PR)           | Waiting                                                                                                                                                                      |
-| Retry result                                           | Waiting                                                                                                                                                                      |
+| Field | Record |
+| ----- | ------ |
+| Reviewer and date | Report received 2026-12-07, pasted below as it came back. It covers `/portfolio/` (Layout B) and `/portfolio/layout-a/` (Layout A). |
+| What they were asked | Without my help, find both projects, find my part of the group project, find my résumé, and open my GitHub and LinkedIn profiles and the code for each project. |
+| What they found | T-shirt project (Projects, "Staple Cut T-shirt store", Code link to the T-shirt repository). Group project and my part (Projects, "Student tutoring booking", marked in progress, "My part" inside the card, Code link to the group repository). Résumé (Résumé and profiles, "Résumé (web draft)", which opened as a readable page). GitHub, LinkedIn and both Code links present in both layouts. Their browser could not open GitHub or LinkedIn, so they could not confirm those two pages load. I opened both myself (see Check results). |
+| Where they hesitated | (1) Layout B: About and the "Planned, not built yet" callout come first, so "Résumé and profiles" starts about 868 px down and "Projects" about 1099 px down on a laptop, unless "View projects" is used. (2) Layout A: Projects show up at about 332 px, but "Résumé and profiles" is about 3106 px down, below both long cards and About, unless the top link is used. (3) In both layouts the Code and record links sit at the bottom of long cards, so on a phone you scroll past the whole write-up to reach them. (4) Both pages lead with the layout-switch banner and "Planned, no code yet.", which pulls attention from shipped work. |
+| What they looked for and could not find | A downloadable PDF résumé (only the web page exists). Robotics Scouting Application and The Last 1% hackathon project, which are on the résumé but not shown as projects. |
+| Which layout felt easier | Layout A, because projects come right below the header and the "Résumé and profiles" link in the top navigation keeps the résumé and profiles one click away. |
 
-Per the assignment, if the classmate does not reply I will record my request and contact Professor Williams. There are no GitHub review issues on this repository yet.
+**My decisions**
+
+| Point | Decision | Why |
+| ----- | -------- | --- |
+| Layout B pushes Projects below the fold | Fix later (Improve Portfolio): make Layout A the home page | This is the main finding. The reader I wrote the Plan for wants proof of work first, and my reason for B (role and plan first) is already covered by the one-line role and workflow sentence in the header of both layouts. |
+| Layout A puts the résumé far down | Fix later (Improve Portfolio): add short Résumé, GitHub and LinkedIn links to the header | Moves the one thing A makes slow into the first screen, so A does not lose what B had. |
+| Code and record links at the bottom of long cards | Fix later (Improve Portfolio): move each card's links above the write-up | Real phone problem and the same one my Plan's S2 check is about. I did not change it now because the checks and live pages recorded here describe this version. |
+| Layout-switch banner and "Planned, no code yet." at the top | Investigate | The banner exists only so both layouts can be compared. Once I keep one layout, I will move the switch link to the footer. I keep "Planned, no code yet.", because the Plan says planned work must be labeled. |
+| No PDF résumé | Later | My existing PDF has a phone number I do not publish, so I need a copy without it first. |
+| Robotics Scouting Application and The Last 1% not shown as projects | Decline for now | This build is for the T-shirt and group case studies, and both projects are on the résumé. I will revisit it in Improve Portfolio if I have a public link to show for them. |
+
+| Field | Record |
+| ----- | ------ |
+| Change to this plan (issue and commit or PR) | Not made yet. The changes above are planned for Improve Portfolio, and I will record the issue or commit there. |
+| Retry result | Waiting. I will ask the same reviewer to repeat the walkthrough on the changed site. |
+
+The full report as received:
+
+> I tested both `https://jishnumukh.github.io/portfolio/` (Layout B) and `https://jishnumukh.github.io/portfolio/layout-a/` (Layout A).
+>
+> **What I found on both pages**
+> 1. T-shirt project: Found under Projects, Staple Cut T-shirt store, with its Code link pointing to the T-shirt repository.
+> 2. Group project and my part: Found under Projects, Student tutoring booking (marked "Status: In progress. There is no website yet."). "My part" is right inside the card (creating the repo and inviting the teammate, directing research on 3 reference sites and writing the first draft, checking them on 2026-12-03, reviewing issue #2, and opening issue #5), with its Code link pointing to the group repository.
+> 3. Résumé: Found under Résumé and profiles, Résumé (web draft), which opened the résumé page cleanly as a readable HTML page (Education, Experience, Projects, Awards and honors).
+> 4. GitHub, LinkedIn and Code links: All present on both pages. My browser session was blocked from navigating to external origins (github.com and linkedin.com), so I could only verify the portfolio pages and cannot confirm that the external GitHub and LinkedIn pages load cleanly.
+>
+> **Where I hesitated**
+> - Scrolling to projects in Layout B: About and the "Planned, not built yet" AI agent callout sit at the top, pushing Résumé and profiles (y = 868px) and Projects (y = 1099px) below the fold on desktop unless you notice and click "View projects" in the top nav.
+> - Scrolling to the résumé in Layout A: Projects show up right away (y = 332px), but Résumé and profiles gets pushed way down to y = 3106px below both long project cards and About. Without using the jump link in the top nav, it's a long scroll.
+> - Finding Code links inside long cards: Both layouts put 6 to 8 text subsections inside each project card and place the action links only at the bottom, so on a phone-sized screen you have to scroll past the whole write-up to reach Code.
+> - Top-of-page distraction: Both pages lead with a layout-switcher banner and "Planned, no code yet." right above the nav, which pulls attention away from shipped work.
+>
+> **What I couldn't find**
+> - A downloadable PDF résumé: the résumé page is an HTML-only draft, with no PDF download option.
+> - Stronger technical projects on the main page: the résumé lists Robotics Scouting Application and The Last 1% (hackathon), which are not shown in Projects (only the two IS117 projects are there, one with no site yet).
+>
+> **Which layout felt easier**
+> Layout A (projects first) felt easier as a hiring lead. Putting Projects right below the header gives immediate proof of work without having to read through About and a "Planned, not built yet" section first, while the "Résumé and profiles" jump link in the top nav still keeps the résumé and profile links one click away.
 
 ### Which layout I would use
 
-**Provisional: Layout B (About first), as chosen in the Plan. Not final until the classmate walkthrough.** My checks do not separate the layouts on function: every check passes in both. They differ in what the reader meets first. In the local browser run, the first project card starts about 475 px down the page on a laptop (1280x800) and 763 px on a phone (375x667) in Layout A, and about 1243 px and 1910 px in Layout B. So in A the reader meets project proof first and in B the reader meets my role, profiles and plan first. Layout B puts my target role, the workflow I want to build and my profiles before the projects, which is the reason I gave in the Plan, and its "View projects" link keeps the work one tap away. I would switch to Layout A if the classmate cannot find the projects or my part quickly in B.
+**Layout A (projects first).** In the Plan I chose B. Both layouts pass every check, so the function does not separate them. What separates them is what the reader meets first. In my local run the first project card starts about 475 px down on a laptop (1280x800) and 763 px on a phone (375x667) in Layout A, and about 1243 px and 1910 px in Layout B. The reviewer measured projects at 1099 px in B, and found A easier because the projects are the first thing they could judge. The cost of A is that the résumé and profiles sit far down the page (about 3106 px for the reviewer), so I will add short résumé, GitHub and LinkedIn links to the header in Improve Portfolio. B's advantage, role and plan first, is already in the header of both layouts as one sentence. The home page still serves Layout B until that change, and Layout A stays at `/layout-a/`.
 
 ### Known limits
 
-- The real Next.js build, the accessibility scan and the live-page check are waiting on GitHub Actions, which had an outage on 2026-12-07. Until they pass, the site is not published.
-- The classmate walkthrough, the retry and my final choice are still waiting.
+- The retry and the changes from the walkthrough are not done yet. The live pages are the version the checks and the report describe.
 - The group project is in progress: there is no group website, only its repository and research record.
 - The planned AI agent workflow is not built. It appears only as a labeled plan.
 - The accessibility scan is automatic and does not replace a hand check with a keyboard and a screen reader. I have not yet tested on a real phone by hand.
-- External links (GitHub, LinkedIn, the T-shirt site) are checked when I publish, not on every build, so one could break later.
+- External links (GitHub, LinkedIn, the T-shirt site) were checked on 2026-12-07, not on every build, so one could break later.
 - The résumé page is a draft and has no PDF copy yet.
