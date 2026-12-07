@@ -6,6 +6,8 @@
 export const site = {
   name: "Jishnu Mukherjee",
   role: "First-year Enterprise AI student at NJIT, looking for an AI automation internship",
+  workflow:
+    "I'm planning an AI agent that triages customer requests, checks business records, proposes a fix for human approval, and is tested for accuracy. Planned, no code yet.",
   location: "Newark, NJ",
   email: "jishnu.mukherjee164@gmail.com",
   github: "https://github.com/JishnuMukh",
