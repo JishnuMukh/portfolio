@@ -86,6 +86,13 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
       <p className="status">
         <strong>Status:</strong> {study.status}
       </p>
+      <ul className="card-links" aria-label={`Links for ${study.title}`}>
+        {study.links.map((l) => (
+          <li key={l.href}>
+            <ExternalLink href={l.href}>{l.label}</ExternalLink> <span className="hint">{l.hint}</span>
+          </li>
+        ))}
+      </ul>
       <dl className="facts">
         {study.facts.map((fact) => (
           <div key={fact.label} className="fact">
@@ -98,13 +105,6 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
           </div>
         ))}
       </dl>
-      <ul className="card-links" aria-label={`Links for ${study.title}`}>
-        {study.links.map((l) => (
-          <li key={l.href}>
-            <ExternalLink href={l.href}>{l.label}</ExternalLink> <span className="hint">{l.hint}</span>
-          </li>
-        ))}
-      </ul>
     </article>
   );
 }
@@ -168,6 +168,17 @@ export function Portfolio({ layout }: { layout: LayoutName }) {
         <h1>{site.name}</h1>
         <p className="role">{site.role}</p>
         <p className="header-note">{site.workflow}</p>
+        <ul className="header-links" aria-label="Résumé and profiles, quick links">
+          <li>
+            <Link href="/resume/">Résumé</Link>
+          </li>
+          <li>
+            <ExternalLink href={site.github}>GitHub</ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
+          </li>
+        </ul>
         <nav aria-label="Page sections">
           <ul>
             <li>
