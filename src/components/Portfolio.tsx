@@ -167,6 +167,7 @@ export function Portfolio({ layout }: { layout: LayoutName }) {
         <LayoutSwitch layout={layout} />
         <h1>{site.name}</h1>
         <p className="role">{site.role}</p>
+        <p className="header-note">{site.workflow}</p>
         <nav aria-label="Page sections">
           <ul>
             <li>
