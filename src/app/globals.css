@@ -106,6 +106,17 @@ h3 {
   color: var(--fg);
 }
 
+.header-note {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.link-list a,
+.card-links a {
+  display: inline-block;
+  padding: 0.6rem 0;
+}
+
 .site-header nav ul,
 .link-list,
 .card-links,
@@ -175,7 +186,7 @@ h3 {
 
 .link-list li,
 .card-links li {
-  padding: 0.3rem 0;
+  padding: 0;
 }
 
 .hint {
