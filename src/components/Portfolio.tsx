@@ -144,9 +144,6 @@ function ContactSection() {
         <li>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </li>
-        <li>
-          <ExternalLink href={site.linkedin}>Message me on LinkedIn</ExternalLink>
-        </li>
       </ul>
     </section>
   );
