@@ -90,6 +90,35 @@ for (const layout of layouts) {
       await expect(page.getByText("Vice President, FRC Team 75 RoboRaiders")).toBeVisible();
     });
 
+    test("quick links: résumé, GitHub and LinkedIn are in the first screen, on a laptop and a phone", async ({
+      page,
+    }) => {
+      for (const size of [
+        { width: 1280, height: 800 },
+        { width: 375, height: 667 },
+      ]) {
+        await page.setViewportSize(size);
+        await page.goto(layout.path);
+        const quick = page.getByRole("list", { name: "Résumé and profiles, quick links" });
+        await expect(quick.getByRole("link", { name: "Résumé" })).toBeInViewport();
+        await expect(quick.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", GITHUB);
+        await expect(quick.getByRole("link", { name: "GitHub" })).toBeInViewport();
+        await expect(quick.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", LINKEDIN);
+        await expect(quick.getByRole("link", { name: "LinkedIn" })).toBeInViewport();
+        await noSidewaysScroll(page);
+      }
+    });
+
+    test("card links: each card shows its links before its write-up", async ({ page }) => {
+      await page.goto(layout.path);
+      for (const id of ["tshirt", "group"]) {
+        const card = page.locator(`#${id}`);
+        const links = await card.locator(".card-links").boundingBox();
+        const facts = await card.locator(".facts").boundingBox();
+        expect(links?.y ?? Infinity).toBeLessThan(facts?.y ?? 0);
+      }
+    });
+
     test("order: the first section matches the layout", async ({ page }) => {
       await page.goto(layout.path);
       const ids = await page.locator("main > section").evaluateAll((els) => els.map((e) => e.id));
@@ -148,12 +177,12 @@ test("both layouts show the same case-study text and links", async ({ page }) =>
   expect(await read("/portfolio/layout-a/")).toEqual(await read("/portfolio/layout-b/"));
 });
 
-test("the home page is Layout B and the layout switch links work", async ({ page }) => {
+test("the home page is Layout A and the layout switch links work", async ({ page }) => {
   await page.goto("/portfolio/");
-  await expect(page.locator("main")).toHaveAttribute("data-layout", "b");
-  await page.getByRole("link", { name: /Switch to Layout A/ }).first().click();
-  await expect(page).toHaveURL(/\/portfolio\/layout-a\/$/);
   await expect(page.locator("main")).toHaveAttribute("data-layout", "a");
+  await page.getByRole("link", { name: /Switch to Layout B/ }).first().click();
+  await expect(page).toHaveURL(/\/portfolio\/layout-b\/$/);
+  await expect(page.locator("main")).toHaveAttribute("data-layout", "b");
 });
 
 test("résumé page: readable on a phone, no phone number, links home", async ({ page }) => {
