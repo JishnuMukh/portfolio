@@ -119,6 +119,15 @@ for (const layout of layouts) {
       }
     });
 
+    test("card links: each card's links fit in two rows on a laptop", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(layout.path);
+      for (const id of ["tshirt", "group"]) {
+        const box = await page.locator(`#${id} .card-links`).boundingBox();
+        expect(box?.height ?? Infinity).toBeLessThanOrEqual(110);
+      }
+    });
+
     test("order: the first section matches the layout", async ({ page }) => {
       await page.goto(layout.path);
       const ids = await page.locator("main > section").evaluateAll((els) => els.map((e) => e.id));
