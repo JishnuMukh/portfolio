@@ -236,6 +236,9 @@ h3 {
 }
 
 .card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
   margin: 0 0 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--line);
