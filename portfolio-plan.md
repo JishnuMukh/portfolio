@@ -262,7 +262,7 @@ The full report as received:
 
 ## Improve
 
-**Status: Improve, 2026-12-07. I will use Layout A (projects first), and it is now the home page. Three changes from the walkthrough are built, tested and published. The reviewer's retry is waiting.**
+**Status: Improve, 2026-12-07. I will use Layout A (projects first), and it is now the home page. Three changes from the walkthrough are built, tested and published. The reviewer retried on 2026-12-07 and found everything without help. I made one more small fix from what they still hesitated on.**
 
 Both live layouts, the repository, the setup and the earlier checks are in [Build A/B](#build-ab) above. This section adds only what changed since.
 
@@ -288,9 +288,10 @@ The reviewer's report and my decisions are in [Walkthrough report and my decisio
 1. **Résumé, GitHub and LinkedIn links in the header (both layouts).** Fixes "the résumé is about 3106 px down in Layout A". They sit under the planned-workflow sentence, so they are in the first screen on a laptop and a phone.
 2. **Each case-study card shows its links first (both layouts).** Fixes "Code is at the bottom of a long card". The Code and record links now come right after the status line, before the write-up.
 3. **Layout A is the home page.** Fixes "Layout B pushes Projects below the fold". Layout B stays at `/layout-b/` and each page links to the other.
-4. **The T-shirt card now matches its record.** I checked the cards against my records and found the T-shirt card still said the classmate retry and my final choice were waiting. It now says the classmate retried the first fixes, my final choice is Version B, and the retry of the Remove one button is waiting.
+4. **Each card's links sit in a row (added after the retry).** The reviewer's last hesitation was that the T-shirt card's Code and record links sat just below the first screen on a laptop. The links were a column of four lines, so they now wrap in a row of two lines.
+5. **The T-shirt card now matches its record.** I checked the cards against my records and found the T-shirt card still said the classmate retry and my final choice were waiting. It now says the classmate retried the first fixes, my final choice is Version B, and the retry of the Remove one button is waiting.
 
-Commits: d601ceb "Add quick links to the header and move card links above the write-up", 5f3596f "Make Layout A the home page and style the header links", 4009af5 "Update the T-shirt card with the retry, final choice and Remove one button", f2274b9 "Test the header quick links, card link order and Layout A home page".
+Commits: d601ceb "Add quick links to the header and move card links above the write-up", 5f3596f "Make Layout A the home page and style the header links", 4009af5 "Update the T-shirt card with the retry, final choice and Remove one button", f2274b9 "Test the header quick links, card link order and Layout A home page", then after the retry "Lay each card's links out in a row so they fit on screen" and "Test that each card's links fit in two rows on a laptop".
 
 ### What I left alone
 
@@ -314,12 +315,25 @@ On the live home page the header links start 254 px from the top, and the "Résu
 
 ### Retry
 
-**Waiting.** I will ask the same reviewer to repeat the walkthrough on the live home page without help: name my target role, find both case studies, find what I built in the group project, find my résumé, open both profiles, and find all three repositories. If they do not reply I will record my request here and contact Professor Williams.
-
 | Field | Record |
 | ----- | ------ |
-| Request sent | Waiting |
-| Retry result | Waiting |
-| What I will change if they hesitate | Waiting |
+| Request sent | 2026-12-07, to the same reviewer as before, asking them to repeat the walkthrough on the live home page without help |
+| Reviewer and date | Report received 2026-12-07, pasted below as it came back |
+| Retry result | **They found everything without help.** Target role: AI automation internship, stated in the header. Both case studies: under Projects, since the home page is now Layout A. What I built in the group project: under "My part" in the tutoring card, separate from my teammate's part. Résumé: through the new header link and through Résumé and profiles. GitHub and LinkedIn: in the header and in Résumé and profiles. All three repositories: under Source and contact. Their browser could not open GitHub or LinkedIn, so they checked those two only as links. I opened both myself (see Check results). |
+| Was it easier? | Yes, noticeably. The reviewer named three reasons: Layout A puts the work near the top, the header links remove the long scroll to the résumé, and the card links under the status line mean they do not have to read the whole case study first. |
+| Where they still hesitated | (1) The T-shirt card is tall, so on a 1280x800 screen at the top of the page Live Version A and B were visible but Code and Build record were just below the bottom edge. (2) No downloadable PDF résumé. (3) My AI and Python projects (the Robotics Scouting Application and The Last 1%) are only on the résumé, while the header targets an AI automation internship and the Projects section shows two course web projects. |
 
-When the group project is finished I will update the same case-study card and link, and note it here.
+**My decisions on those**
+
+| Point | Decision | Why |
+| ----- | -------- | --- |
+| Links just below the first screen on the T-shirt card | Fix (done) | Small CSS change: the card's links wrap in a row, so they take two lines instead of four. In my local run the links start about 709 px down and end about 811 px down on a 1280x800 screen, so most of them are now in the first screen. A test checks that each card's links fit in two rows. I have not asked the reviewer to look at this change. |
+| No PDF résumé | Later | My existing PDF has a phone number I do not publish. I need a copy without it first. |
+| AI and Python projects only on the résumé | Later (Final Product) | This is the strongest point left, and the reviewer raised it for the second time. I only want to list a project if I can link to code or a write-up a reader can open, so I will check what I can publish and add a short "More projects" list. I did not add it now because a project with no link would be a claim a reader cannot check. |
+
+The reviewer's full report is not repeated here. It is quoted above, and every item in it is the same address or label that the site shows.
+
+| Check after the row layout | Layout A | Layout B |
+| -------------------------- | -------- | -------- |
+| Each card's links take at most two rows at 1280x800 | Passed (local run and CI) | Passed (local run and CI) |
+| Earlier checks, including the accessibility scan | Passed (CI) | Passed (CI) |
