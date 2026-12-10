@@ -111,7 +111,7 @@ for (const layout of layouts) {
 
     test("card links: each card shows its links before its write-up", async ({ page }) => {
       await page.goto(layout.path);
-      for (const id of ["tshirt", "group"]) {
+      for (const id of ["tshirt", "group", "portfolio"]) {
         const card = page.locator(`#${id}`);
         const links = await card.locator(".card-links").boundingBox();
         const facts = await card.locator(".facts").boundingBox();
@@ -122,7 +122,7 @@ for (const layout of layouts) {
     test("card links: each card's links fit in two rows on a laptop", async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(layout.path);
-      for (const id of ["tshirt", "group"]) {
+      for (const id of ["tshirt", "group", "portfolio"]) {
         const box = await page.locator(`#${id} .card-links`).boundingBox();
         expect(box?.height ?? Infinity).toBeLessThanOrEqual(110);
       }
@@ -133,15 +133,46 @@ for (const layout of layouts) {
       const base = {
         tshirt: "https://github.com/JishnuMukh/IS117-brand-studio/issues/",
         group: "https://github.com/JishnuMukh/IS117-group-business/issues/",
+        portfolio: "https://github.com/JishnuMukh/portfolio/issues/",
       };
-      const expected: Record<string, string[]> = { tshirt: ["4", "5", "6"], group: ["2", "5"] };
-      for (const id of ["tshirt", "group"]) {
+      const expected: Record<string, string[]> = { tshirt: ["4", "5", "6"], group: ["2", "5"], portfolio: ["1", "2", "3"] };
+      for (const id of ["tshirt", "group", "portfolio"]) {
         const links = page.locator(`#${id} .issue-links a`);
         await expect(links).toHaveCount(expected[id].length);
         for (const [i, n] of expected[id].entries()) {
-          await expect(links.nth(i)).toHaveAttribute("href", `${base[id as "tshirt" | "group"]}${n}`);
+          await expect(links.nth(i)).toHaveAttribute("href", `${base[id as "tshirt" | "group" | "portfolio"]}${n}`);
         }
       }
+    });
+
+    test("S5: portfolio card names the role and the posting, and links its code and live layouts", async ({
+      page,
+    }) => {
+      await page.goto(layout.path);
+      const card = page.locator("#portfolio");
+      for (const label of [
+        "Who it is for",
+        "Role and a task from a real posting",
+        "Two options and my choice",
+        "What I checked",
+        "What peer feedback changed",
+        "Finished and planned",
+      ]) {
+        await expect(card.getByText(label, { exact: true })).toBeVisible();
+      }
+      await expect(card).toContainText("AI Development Intern at BEUMER Group");
+      await expect(card.getByRole("link", { name: "Code" })).toHaveAttribute(
+        "href",
+        "https://github.com/JishnuMukh/portfolio",
+      );
+      await expect(card.getByRole("link", { name: "Live Layout A" })).toHaveAttribute(
+        "href",
+        "https://jishnumukh.github.io/portfolio/layout-a/",
+      );
+      await expect(card.getByRole("link", { name: "Live Layout B" })).toHaveAttribute(
+        "href",
+        "https://jishnumukh.github.io/portfolio/layout-b/",
+      );
     });
 
     test("order: the first section matches the layout", async ({ page }) => {
