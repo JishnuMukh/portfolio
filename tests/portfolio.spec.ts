@@ -43,7 +43,7 @@ for (const layout of layouts) {
       const card = page.locator("#group");
       await expect(card.getByText("My part", { exact: true })).toBeVisible();
       await expect(card.getByText("My teammate's part", { exact: true })).toBeVisible();
-      await expect(card.getByText("In progress.")).toBeVisible();
+      await expect(card.getByText("Both versions are live and an outside classmate tried both.")).toBeVisible();
       const code = card.getByRole("link", { name: "Code" });
       await expect(code).toHaveAttribute("href", GROUP_REPO);
       const box = await code.boundingBox();
