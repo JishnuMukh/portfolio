@@ -188,11 +188,6 @@ export const caseStudies: CaseStudy[] = [
         href: "https://github.com/JishnuMukh/IS117-group-business/blob/main/docs/research.md",
         hint: "plan, build and improve",
       },
-      {
-        label: "Peer review issues",
-        href: "https://github.com/JishnuMukh/IS117-group-business/issues?q=is%3Aissue",
-        hint: "#2 and #5",
-      },
     ],
   },
 ];
