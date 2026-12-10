@@ -160,14 +160,14 @@ export const caseStudies: CaseStudy[] = [
         label: "What peer feedback changed",
         lines: [
           "The outside classmate asked for a subject choice in Version A, so A now has a subject filter. Both versions now show a Your choice line and a 50-minute session note, and a stale Cancelled message in B is cleared. On the retry they confirmed the fixes.",
-          "Peer review issue #2 stays open until a retry is reported there. Issue #5 is closed. The outside classmate's reply is recorded in the group record, not as a GitHub issue.",
+          "Peer review issue #2 stays open until my teammate reports his retry there. That retry is pending; he was asked on 2026-12-09. Issue #5 is closed. The outside classmate's reply is recorded in the group record, not as a GitHub issue.",
         ],
       },
       {
         label: "Finished and planned",
         lines: [
           "Finished: both versions live, the booking saved in the browser, the classmate's try and retry, and the subject filter.",
-          "Not done yet: my own check on a real phone, an independent code review by my teammate, and the retry on issue #2.",
+          "Not done yet: my own check on a real phone, an independent code review by my teammate, and my teammate's retry on issue #2, which is pending.",
         ],
       },
     ],
