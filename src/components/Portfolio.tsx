@@ -93,6 +93,18 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
           </li>
         ))}
       </ul>
+      {study.issues && (
+        <>
+          <p className="small-label">Peer review issues</p>
+          <ul className="issue-links" aria-label={`Peer review issues for ${study.title}`}>
+            {study.issues.map((l) => (
+              <li key={l.href}>
+                <ExternalLink href={l.href}>{l.label}</ExternalLink> <span className="hint">{l.hint}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <dl className="facts">
         {study.facts.map((fact) => (
           <div key={fact.label} className="fact">
