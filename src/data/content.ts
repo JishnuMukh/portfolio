@@ -221,6 +221,93 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    id: "portfolio",
+    title: "This portfolio website",
+    kind: "Course project (IS117), individual",
+    status:
+      "Finished and published: both layouts are live, Layout A is the home page, and the automated checks pass. My teammate's three review issues on this site are answered and closed, and he has not retried them yet. I have not checked the site by hand on a real phone.",
+    facts: [
+      {
+        label: "Who it is for",
+        lines: [
+          "A hiring lead at a startup who wants to know what role I want, what I built and what I checked, and who wants to open the code.",
+        ],
+      },
+      {
+        label: "Role and a task from a real posting",
+        lines: [
+          "The role I want is an AI automation internship.",
+          "The posting is AI Development Intern at BEUMER Group in Somerset, NJ, which I looked up on 2026-12-04 while planning this site (it is listed in the plan). One of its tasks is to evaluate accuracy and reliability and use feedback to improve the solution. That is why the header names a planned workflow that is tested for accuracy, and why each case study shows real feedback, my change and the retry. The posting also encourages a GitHub profile or project portfolio, so every card links its code.",
+        ],
+      },
+      {
+        label: "Task",
+        lines: [
+          "Find the role I want, open the T-shirt and group case studies, and reach my résumé, GitHub, LinkedIn and all three repositories without guessing.",
+        ],
+      },
+      {
+        label: "Two options and my choice",
+        lines: [
+          "Layout A shows the projects first. Layout B shows About first. A classmate walked through both on 2026-12-07 and found A easier because the work comes first. On the retry they found everything without help. I chose Layout A and made it the home page.",
+        ],
+      },
+      {
+        label: "What I built",
+        lines: [
+          "A static Next.js site with one shared content file and one card component, so both layouts show the same words and links. Tool use is noted once in the repository record.",
+        ],
+      },
+      {
+        label: "What I checked",
+        lines: [
+          "The same browser checks run on both layouts on every push: name, role and planned workflow readable on a laptop and a phone, links to both projects, the résumé, GitHub and LinkedIn, no sideways scrolling at 375 px, keyboard order, no phone number on the page, and an automatic accessibility scan. The latest run passed and published the site.",
+        ],
+      },
+      {
+        label: "What peer feedback changed",
+        lines: [
+          "A classmate's walkthrough (a message, not a GitHub issue) led to the résumé, GitHub and LinkedIn links in the header, each card's links above its write-up, and Layout A as the home page.",
+          "My teammate opened three issues on this portfolio on 2026-12-09. For issue 1 the group card now says both versions are live and links both demos. For issue 2 the T-shirt card now states his retry of the Remove one button, shown as his report because I did not watch it. For issue 3 each case study links its review issues. I closed all three as addressed, and he has not retried them yet.",
+        ],
+      },
+      {
+        label: "Finished and planned",
+        lines: [
+          "Finished: both layouts, the home page, the web résumé, the links and the automated checks.",
+          "Not done yet: my own check on a real phone, a PDF résumé without a phone number, my teammate's retry of the three issues, and the planned triage workflow in the header, which is a plan only with no code.",
+        ],
+      },
+    ],
+    links: [
+      { label: "Live Layout A", href: "https://jishnumukh.github.io/portfolio/layout-a/", hint: "projects first" },
+      { label: "Live Layout B", href: "https://jishnumukh.github.io/portfolio/layout-b/", hint: "About first" },
+      { label: "Code", href: "https://github.com/JishnuMukh/portfolio", hint: "this repository" },
+      {
+        label: "Plan and record",
+        href: "https://github.com/JishnuMukh/portfolio/blob/main/portfolio-plan.md",
+        hint: "plan, build, improve",
+      },
+    ],
+    issues: [
+      {
+        label: "Portfolio issue #1",
+        href: "https://github.com/JishnuMukh/portfolio/issues/1",
+        hint: "group status and live demo links",
+      },
+      {
+        label: "Portfolio issue #2",
+        href: "https://github.com/JishnuMukh/portfolio/issues/2",
+        hint: "T-shirt retry wording",
+      },
+      {
+        label: "Portfolio issue #3",
+        href: "https://github.com/JishnuMukh/portfolio/issues/3",
+        hint: "links to review issues",
+      },
+    ],
+  },
 ];
 
 export const resume = {
