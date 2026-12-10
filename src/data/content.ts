@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Student tutoring booking",
     kind: "Course project (IS117), two-person team",
     status:
-      "In progress. There is no website yet. The work so far is a draft research record in a shared repository.",
+      "Both versions are live and an outside classmate tried both. Some checks are still open, listed under Finished and planned.",
     facts: [
       {
         label: "Goal",
@@ -125,33 +125,73 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
+        label: "Task",
+        lines: [
+          "Choose a tutor, a subject and a time, confirm a demo booking, and find the booking again after reloading. It is a classroom demo with fictional tutors and prices; nothing is charged or sent.",
+        ],
+      },
+      {
+        label: "Two options and our choice",
+        lines: [
+          "Version A shows tutors, open times and the price first. Version B asks for a subject first and then matches a tutor.",
+          "An outside classmate tried both on 2026-12-08 and chose A, then chose A again on the retry. We are launching Version A.",
+        ],
+      },
+      {
         label: "My part",
         lines: [
-          "I created the repository and invited my teammate.",
-          "I directed the research on three reference sites and wrote the first draft.",
-          "On 2026-12-03 I checked the three references against the live pages, reviewed my teammate's request about one reference (issue #2) and opened issue #5 asking for a review of another.",
+          "I created the repository and directed the research on three reference sites. I built both versions, the shared booking rules and the automated tests, and wrote the Plan, Build A/B and Improve records.",
+          "On 2026-12-03 I reviewed my teammate's request about one reference (issue #2) and opened issue #5 asking for a review of another. On 2026-12-09 I posted the team response on issue #2.",
         ],
       },
       {
         label: "My teammate's part",
         lines: [
-          "Listed separately in the Contributions table of the group record: a check of one reference page on 2026-11-30 and input on the chosen direction.",
+          "Listed separately in the group record. My teammate's records report source checks, keyboard and phone checks of both versions and a guided look at two booking rules. I have not repeated those checks, so they are unverified here.",
+        ],
+      },
+      {
+        label: "What I checked",
+        lines: [
+          "Automated rule and browser tests, including an accessibility scan, run on every push and passed on the latest run. The outside classmate's try of both versions is recorded in the group record.",
+        ],
+      },
+      {
+        label: "What peer feedback changed",
+        lines: [
+          "The outside classmate asked for a subject choice in Version A, so A now has a subject filter. Both versions now show a Your choice line and a 50-minute session note, and a stale Cancelled message in B is cleared. On the retry they confirmed the fixes.",
+          "Peer review issue #2 stays open until a retry is reported there. Issue #5 is closed. The outside classmate's reply is recorded in the group record, not as a GitHub issue.",
         ],
       },
       {
         label: "Finished and planned",
         lines: [
-          "Finished: the draft record with three dated sources, my recheck of them, and two review requests.",
-          "Planned, not started: the team's response to each review, a tutor page that shows open times and the price, and a check that a reviewer finds both within 30 seconds.",
+          "Finished: both versions live, the booking saved in the browser, the classmate's try and retry, and the subject filter.",
+          "Not done yet: my own check on a real phone, an independent code review by my teammate, and the retry on issue #2.",
         ],
       },
     ],
     links: [
+      {
+        label: "Live Version A",
+        href: "https://jishnumukh.github.io/IS117-group-business/",
+        hint: "tutors, times and price first",
+      },
+      {
+        label: "Live Version B",
+        href: "https://jishnumukh.github.io/IS117-group-business/version-b.html",
+        hint: "subject first",
+      },
       { label: "Code", href: "https://github.com/JishnuMukh/IS117-group-business", hint: "group repository" },
       {
         label: "Group record",
         href: "https://github.com/JishnuMukh/IS117-group-business/blob/main/docs/research.md",
-        hint: "research draft and contributions",
+        hint: "plan, build and improve",
+      },
+      {
+        label: "Peer review issues",
+        href: "https://github.com/JishnuMukh/IS117-group-business/issues?q=is%3Aissue",
+        hint: "#2 and #5",
       },
     ],
   },
