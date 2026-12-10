@@ -126,7 +126,7 @@ function ProjectsSection() {
     <section id="projects" aria-labelledby="projects-title" className="block">
       <h2 id="projects-title">Projects</h2>
       <p className="lead">
-        Two course projects from IS117 (Intro to Website Development). Finished and planned work is labeled in each.
+        Two course projects from IS117 (Intro to Website Development) and this portfolio itself. Finished and planned work is labeled in each.
       </p>
       {caseStudies.map((s) => (
         <CaseStudyCard key={s.id} study={s} />
