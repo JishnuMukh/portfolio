@@ -41,6 +41,7 @@ export type CaseStudy = {
   status: string;
   facts: Fact[];
   links: CardLink[];
+  issues?: CardLink[];
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -49,7 +50,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Staple Cut T-shirt store",
     kind: "Course project (IS117), individual",
     status:
-      "Finished and published: both versions are live and the demo checkout works. A classmate retried my first fixes. The retry of my newest fix, removing one shirt from the bag, is still waiting.",
+      "Finished and published: both versions are live and the demo checkout works. A classmate retried my first fixes. My teammate reports on a GitHub issue that he retried my newest fix, removing one shirt from the bag, and that it worked. I did not watch that retry, and the classmate's retry of it is still waiting.",
     facts: [
       {
         label: "Who it was for",
@@ -86,13 +87,14 @@ export const caseStudies: CaseStudy[] = [
         label: "What peer feedback changed",
         lines: [
           "A classmate had to guess how to add two shirts, so both versions now have a quantity box (1 to 10) and an added message next to the button. On the retry they said it was much clearer but could not change the bag, so each line in the bag now has a Remove one button.",
+          "My teammate opened three review issues on the store on 2026-12-09, and I changed all three in both versions: the size note now says there are no real measurements, the order section says only the latest order is kept, and clearing a saved order asks for confirmation first. My tests cover each change. He has not retried them yet.",
         ],
       },
       {
         label: "Finished and planned",
         lines: [
           "Finished: both versions, the demo checkout, the order history and the automated checks.",
-          "Planned: the classmate retry of the Remove one button, making Version B the home page, hand checks on a phone and with the keyboard only, and a fit guide.",
+          "Planned: the classmate retry of the Remove one button and of the three changes above, making Version B the home page, hand checks on a phone and with the keyboard only, and a fit guide.",
         ],
       },
     ],
@@ -108,6 +110,23 @@ export const caseStudies: CaseStudy[] = [
         label: "Build record",
         href: "https://github.com/JishnuMukh/IS117-brand-studio/blob/main/docs/research.md#build-ab",
         hint: "checks and classmate feedback",
+      },
+    ],
+    issues: [
+      {
+        label: "T-shirt issue #4",
+        href: "https://github.com/JishnuMukh/IS117-brand-studio/issues/4",
+        hint: "size note: no real measurements",
+      },
+      {
+        label: "T-shirt issue #5",
+        href: "https://github.com/JishnuMukh/IS117-brand-studio/issues/5",
+        hint: "only the latest order is kept",
+      },
+      {
+        label: "T-shirt issue #6",
+        href: "https://github.com/JishnuMukh/IS117-brand-studio/issues/6",
+        hint: "confirm before clearing an order",
       },
     ],
   },
@@ -187,6 +206,18 @@ export const caseStudies: CaseStudy[] = [
         label: "Group record",
         href: "https://github.com/JishnuMukh/IS117-group-business/blob/main/docs/research.md",
         hint: "plan, build and improve",
+      },
+    ],
+    issues: [
+      {
+        label: "Group issue #2",
+        href: "https://github.com/JishnuMukh/IS117-group-business/issues/2",
+        hint: "my teammate's source check; his retry is pending",
+      },
+      {
+        label: "Group issue #5",
+        href: "https://github.com/JishnuMukh/IS117-group-business/issues/5",
+        hint: "my check of a source, closed",
       },
     ],
   },
