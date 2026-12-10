@@ -337,3 +337,9 @@ The reviewer's full report is not repeated here. It is quoted above, and every i
 | -------------------------- | -------- | -------- |
 | Each card's links take at most two rows at 1280x800 | Passed (local run and CI) | Passed (local run and CI) |
 | Earlier checks, including the accessibility scan | Passed (CI) | Passed (CI) |
+
+## Later change: phone check
+
+Added on 2026-12-10. This is a new section; the sections above are unchanged, including the lines that say I had not yet tested by hand on a real phone.
+
+I tried the portfolio by hand on an iPhone in Safari, about four days before 2026-12-10, together with the T-shirt store and the tutoring booking site. Nothing broke. This is my own report of a hand check, not an automated test result. The site has changed since then (the group card status, the review issue links and the portfolio card), and I have not rechecked those newest changes on the phone. I have not recorded a keyboard-only or screen reader hand check.
