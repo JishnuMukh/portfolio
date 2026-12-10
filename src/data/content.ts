@@ -80,7 +80,7 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "What I checked",
         lines: [
-          "Same task in both versions: choose M, add two, place the order, reload, and find the same reference and the $56 total. A quantity of 0, 11 or nothing is refused, and removing one shirt keeps the bag, the total and the saved order matching. An automated accessibility scan and a 375 px width check passed in both.",
+          "Same task in both versions: choose M, add two, place the order, reload, and find the same reference and the $56 total. A quantity of 0, 11 or nothing is refused, and removing one shirt keeps the bag, the total and the saved order matching. An automated accessibility scan and a 375 px width check passed in both. I also tried both versions by hand on an iPhone in Safari a few days ago and nothing broke. I have changed the pages since and have not rechecked the newest changes on the phone.",
         ],
       },
       {
@@ -94,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Finished and planned",
         lines: [
           "Finished: both versions, the demo checkout, the order history and the automated checks.",
-          "Planned: the classmate retry of the Remove one button and of the three changes above, making Version B the home page, hand checks on a phone and with the keyboard only, and a fit guide.",
+          "Planned: the classmate retry of the Remove one button and of the three changes above, making Version B the home page, a phone recheck of the newest changes, a hand check with the keyboard only, and a fit guide.",
         ],
       },
     ],
@@ -172,7 +172,7 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "What I checked",
         lines: [
-          "Automated rule and browser tests, including an accessibility scan, run on every push and passed on the latest run. The outside classmate's try of both versions is recorded in the group record.",
+          "Automated rule and browser tests, including an accessibility scan, run on every push and passed on the latest run. The outside classmate's try of both versions is recorded in the group record. I also tried both versions by hand on an iPhone in Safari a few days ago and nothing broke. I have changed the pages since and have not rechecked the newest changes on the phone.",
         ],
       },
       {
@@ -186,7 +186,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Finished and planned",
         lines: [
           "Finished: both versions live, the booking saved in the browser, the classmate's try and retry, and the subject filter.",
-          "Not done yet: my own check on a real phone, an independent code review by my teammate, and my teammate's retry on issue #2, which is pending.",
+          "Not done yet: a phone recheck of the newest changes, an independent code review by my teammate, and my teammate's retry on issue #2, which is pending.",
         ],
       },
     ],
@@ -226,7 +226,7 @@ export const caseStudies: CaseStudy[] = [
     title: "This portfolio website",
     kind: "Course project (IS117), individual",
     status:
-      "Finished and published: both layouts are live, Layout A is the home page, and the automated checks pass. My teammate's three review issues on this site are answered and closed, and he has not retried them yet. I have not checked the site by hand on a real phone.",
+      "Finished and published: both layouts are live, Layout A is the home page, and the automated checks pass. My teammate's three review issues on this site are answered and closed, and he has not retried them yet. I checked the site by hand on an iPhone in Safari a few days ago and nothing broke; I have not rechecked the newest changes on the phone.",
     facts: [
       {
         label: "Who it is for",
@@ -262,7 +262,7 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "What I checked",
         lines: [
-          "The same browser checks run on both layouts on every push: name, role and planned workflow readable on a laptop and a phone, links to both projects, the résumé, GitHub and LinkedIn, no sideways scrolling at 375 px, keyboard order, no phone number on the page, and an automatic accessibility scan. The latest run passed and published the site.",
+          "The same browser checks run on both layouts on every push: name, role and planned workflow readable on a laptop and a phone, links to both projects, the résumé, GitHub and LinkedIn, no sideways scrolling at 375 px, keyboard order, no phone number on the page, and an automatic accessibility scan. The latest run passed and published the site. I also tried the site by hand on an iPhone in Safari a few days ago and nothing broke. I have changed it since and have not rechecked the newest changes on the phone.",
         ],
       },
       {
@@ -276,7 +276,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Finished and planned",
         lines: [
           "Finished: both layouts, the home page, the web résumé, the links and the automated checks.",
-          "Not done yet: my own check on a real phone, a PDF résumé without a phone number, my teammate's retry of the three issues, and the planned triage workflow in the header, which is a plan only with no code.",
+          "Not done yet: a phone recheck of the newest changes, a PDF résumé without a phone number, my teammate's retry of the three issues, and the planned triage workflow in the header, which is a plan only with no code.",
         ],
       },
     ],
