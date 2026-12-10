@@ -128,6 +128,22 @@ for (const layout of layouts) {
       }
     });
 
+    test("peer review issues: each card links its review issues", async ({ page }) => {
+      await page.goto(layout.path);
+      const base = {
+        tshirt: "https://github.com/JishnuMukh/IS117-brand-studio/issues/",
+        group: "https://github.com/JishnuMukh/IS117-group-business/issues/",
+      };
+      const expected: Record<string, string[]> = { tshirt: ["4", "5", "6"], group: ["2", "5"] };
+      for (const id of ["tshirt", "group"]) {
+        const links = page.locator(`#${id} .issue-links a`);
+        await expect(links).toHaveCount(expected[id].length);
+        for (const [i, n] of expected[id].entries()) {
+          await expect(links.nth(i)).toHaveAttribute("href", `${base[id as "tshirt" | "group"]}${n}`);
+        }
+      }
+    });
+
     test("order: the first section matches the layout", async ({ page }) => {
       await page.goto(layout.path);
       const ids = await page.locator("main > section").evaluateAll((els) => els.map((e) => e.id));
