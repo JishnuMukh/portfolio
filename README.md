@@ -2,7 +2,7 @@
 
 My career portfolio for IS117, Intro to Website Development, at NJIT.
 
-**Status:** Improve. Both layouts are built and published on GitHub Pages, and Layout A is the home page. The group project is still in progress and is labeled that way on the site.
+**Status:** Improve. Both layouts are built and published on GitHub Pages, and Layout A is the home page. The group project's two versions are live; the checks still open are labeled on the site.
 
 ## Live versions
 
