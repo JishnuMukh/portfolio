@@ -1,6 +1,6 @@
 /**
- * All site content lives here, so Layout A and Layout B always show the same
- * words. Only the order of the sections changes between the two layouts.
+ * The IS117 articles, the web résumé and the About text. The home page, Layout A
+ * and Layout B all read the articles from here, so they always show the same words.
  */
 
 export const site = {
@@ -50,56 +50,61 @@ export const caseStudies: CaseStudy[] = [
     title: "Staple Cut T-shirt store",
     kind: "Course project (IS117), individual",
     status:
-      "Finished and published: both versions are live and the demo checkout works. A classmate retried my first fixes. My teammate reports on a GitHub issue that he retried my newest fix, removing one shirt from the bag, and that it worked. I did not watch that retry, and the classmate's retry of it is still waiting.",
+      "Finished and published: the store's home page leads into Version B, my final choice, and Version A is still live for comparison. A classmate retried my first fixes. My teammate reported on a GitHub issue that removing one shirt from the bag worked; I did not watch that retry. I redesigned the store on December 12 and 13, and no classmate retry of the redesign is recorded yet.",
     facts: [
       {
         label: "Who it was for",
         lines: [
-          "People who wear a plain tee on frequent casual days. Staple Cut is a labeled concept store, not a real shop.",
+          "People who wear a plain tee on frequent casual days. Staple Cut is a student design project, not a real shop: no order is charged or shipped.",
         ],
       },
       {
         label: "Task",
         lines: [
-          "Choose a size, add shirts to a demo bag, place a demo order, and find the same order again after reloading.",
+          "Choose a size, add shirts to the bag and place an order. In Version A the saved order can also be found again after reloading.",
         ],
       },
       {
         label: "Two options and my choice",
         lines: [
           "Version A opens with everyday situations the shopper already lives. Version B opens with the price, the sizes and a free checklist.",
-          "A classmate found B easier in both rounds because the price and sizes come first. My final choice is Version B. The store's home page still shows Version A for now.",
+          "A classmate found B easier in both rounds because the price and sizes come first. My final choice is Version B. The store's home page now leads into Version B.",
         ],
       },
       {
         label: "What I built",
         lines: [
-          "The two store pages, the shared demo bag, the demo order saved in the browser, and the order history. The code and its commits are in the repository. Tool use is noted once in the repository record.",
+          "A home page and two product pages. Version B has an add-to-bag pop-up, a bag in a side panel and an order confirmation. Version A has a demo order saved in the browser and an order history. The code and its commits are in the repository. Tool use is noted once in the repository record.",
         ],
       },
       {
         label: "What I checked",
         lines: [
-          "Same task in both versions: choose M, add two, place the order, reload, and find the same reference and the $56 total. A quantity of 0, 11 or nothing is refused, and removing one shirt keeps the bag, the total and the saved order matching. An automated accessibility scan and a 375 px width check passed in both. I also tried both versions by hand on an iPhone in Safari a few days ago and nothing broke. I have changed the pages since and have not rechecked the newest changes on the phone.",
+          "For the class comparison I ran the same task in both versions: choose M, add two, place the order, reload, and find the same reference and the $56 total. A quantity of 0, 11 or nothing is refused. The redesigned Version B has its own automated checks for the pop-up, the bag, the sale price and the order confirmation, and both versions have an accessibility scan and a phone-width check. I tried the earlier design by hand on an iPhone in Safari in early December and nothing broke. I have not rechecked the redesign on a phone.",
         ],
       },
       {
         label: "What peer feedback changed",
         lines: [
-          "A classmate had to guess how to add two shirts, so both versions now have a quantity box (1 to 10) and an added message next to the button. On the retry they said it was much clearer but could not change the bag, so each line in the bag now has a Remove one button.",
-          "My teammate opened three review issues on the store on 2026-12-09, and I changed all three in both versions: the size note now says there are no real measurements, the order section says only the latest order is kept, and clearing a saved order asks for confirmation first. My tests cover each change. He has not retried them yet.",
+          "A classmate had to guess how to add two shirts, so both versions now have a quantity box (1 to 10) and an added message next to the button. On the retry they said it was much clearer but could not change the bag, so I added a Remove one button. Version B now has plus and minus buttons in the bag instead.",
+          "My teammate opened three review issues on the store on 2026-12-09, and I changed all three in both versions as they were then: the size note said there were no real measurements, the order section said only the latest order is kept, and clearing a saved order asked for confirmation first. The saved order changes are still in Version A. The redesigned Version B shows a confirmation instead of keeping an order history. No retry from him is recorded yet.",
         ],
       },
       {
         label: "Finished and planned",
         lines: [
-          "Finished: both versions, the demo checkout, the order history and the automated checks.",
-          "Planned: the classmate retry of the Remove one button and of the three changes above, making Version B the home page, a phone recheck of the newest changes, a hand check with the keyboard only, and a fit guide.",
+          "Finished: the home page, both versions, the checkout and the automated checks.",
+          "Planned: a classmate retry of the redesigned store, a phone check of it, and a hand check with the keyboard only.",
         ],
       },
     ],
     links: [
-      { label: "Live Version A", href: "https://jishnumukh.github.io/IS117-brand-studio/", hint: "everyday life first" },
+      { label: "Live store", href: "https://jishnumukh.github.io/IS117-brand-studio/", hint: "home page" },
+      {
+        label: "Live Version A",
+        href: "https://jishnumukh.github.io/IS117-brand-studio/tee.html",
+        hint: "everyday life first",
+      },
       {
         label: "Live Version B",
         href: "https://jishnumukh.github.io/IS117-brand-studio/version-b.html",
@@ -226,7 +231,7 @@ export const caseStudies: CaseStudy[] = [
     title: "This portfolio website",
     kind: "Course project (IS117), individual",
     status:
-      "Finished and published: both layouts are live, Layout A is the home page, and the automated checks pass. My teammate's three review issues on this site are answered and closed, and he has not retried them yet. I checked the site by hand on an iPhone in Safari a few days ago and nothing broke; I have not rechecked the newest changes on the phone.",
+      "Finished and published: this new design became the home page on 2026-12-22, and the two class layouts, A and B, are still live. My teammate's three review issues on this site are answered and closed, and no retry from him is recorded yet. I checked the earlier layouts by hand on an iPhone in Safari in early December and nothing broke; I have not checked the new design on a phone.",
     facts: [
       {
         label: "Who it is for",
@@ -238,7 +243,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Role and a task from a real posting",
         lines: [
           "The role I want is an AI automation internship.",
-          "The posting is AI Development Intern at BEUMER Group in Somerset, NJ, which I looked up on 2026-12-04 while planning this site (it is listed in the plan). One of its tasks is to evaluate accuracy and reliability and use feedback to improve the solution. That is why the header names a planned workflow that is tested for accuracy, and why each case study shows real feedback, my change and the retry. The posting also encourages a GitHub profile or project portfolio, so every card links its code.",
+          "The posting is AI Development Intern at BEUMER Group in Somerset, NJ, which I looked up on 2026-12-04 while planning this site (it is listed in the plan). One of its tasks is to evaluate accuracy and reliability and use feedback to improve the solution. That is why the About section names a planned workflow that will be tested for accuracy, and why each case study shows real feedback, my change and the retry. The posting also encourages a GitHub profile or project portfolio, so every card links its code.",
         ],
       },
       {
@@ -250,37 +255,38 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "Two options and my choice",
         lines: [
-          "Layout A shows the projects first. Layout B shows About first. A classmate walked through both on 2026-12-07 and found A easier because the work comes first. On the retry they found everything without help. I chose Layout A and made it the home page.",
+          "Layout A shows the projects first. Layout B shows About first. A classmate walked through both on 2026-12-07 and found A easier because the work comes first. On the retry they found everything without help, so I chose Layout A. The new design keeps that order: the work comes before About.",
         ],
       },
       {
         label: "What I built",
         lines: [
-          "A static Next.js site with one shared content file and one card component, so both layouts show the same words and links. Tool use is noted once in the repository record.",
+          "A static Next.js site. The home page, Layout A and Layout B read these three articles from one shared content file, so they show the same words and links. The new design adds case studies of my other projects, a moving background that can be turned off, and a résumé download. Tool use is noted once in the repository record.",
         ],
       },
       {
         label: "What I checked",
         lines: [
-          "The same browser checks run on both layouts on every push: name, role and planned workflow readable on a laptop and a phone, links to both projects, the résumé, GitHub and LinkedIn, no sideways scrolling at 375 px, keyboard order, no phone number on the page, and an automatic accessibility scan. The latest run passed and published the site. I also tried the site by hand on an iPhone in Safari a few days ago and nothing broke. I have changed it since and have not rechecked the newest changes on the phone.",
+          "Browser checks run on every push, on the new home page and on both earlier layouts: name and role readable on a laptop and a phone, links to the projects, the résumé, GitHub and LinkedIn, no sideways scrolling at 375 px, keyboard order, no phone number on the page, and an automatic accessibility scan. The site is published only when they pass. My hand check on an iPhone was of the earlier layouts, not of the new design.",
         ],
       },
       {
         label: "What peer feedback changed",
         lines: [
-          "A classmate's walkthrough (a message, not a GitHub issue) led to the résumé, GitHub and LinkedIn links in the header, each card's links above its write-up, and Layout A as the home page.",
+          "A classmate's walkthrough (a message, not a GitHub issue) led to the résumé, GitHub and LinkedIn links in the header, each card's links above its write-up, and projects placed before About.",
           "My teammate opened three issues on this portfolio on 2026-12-09. For issue 1 the group card now says both versions are live and links both demos. For issue 2 the T-shirt card now states his retry of the Remove one button, shown as his report because I did not watch it. For issue 3 each case study links its review issues. I closed all three as addressed, and he has not retried them yet.",
         ],
       },
       {
         label: "Finished and planned",
         lines: [
-          "Finished: both layouts, the home page, the web résumé, the links and the automated checks.",
-          "Not done yet: a phone recheck of the newest changes, a PDF résumé without a phone number, my teammate's retry of the three issues, and the planned triage workflow in the header, which is a plan only with no code.",
+          "Finished: the new home page, both earlier layouts, the web résumé, a PDF résumé without a phone number, the links and the automated checks.",
+          "Not done yet: a phone check of the new design, classmate feedback on it, my teammate's retry of the three issues, and the planned triage workflow, which is a plan only with no code.",
         ],
       },
     ],
     links: [
+      { label: "Live site", href: "https://jishnumukh.github.io/portfolio/", hint: "the new home page" },
       { label: "Live Layout A", href: "https://jishnumukh.github.io/portfolio/layout-a/", hint: "projects first" },
       { label: "Live Layout B", href: "https://jishnumukh.github.io/portfolio/layout-b/", hint: "About first" },
       { label: "Code", href: "https://github.com/JishnuMukh/portfolio", hint: "this repository" },

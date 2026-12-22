@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+// The earlier class layouts, kept live. The current home page is tested in home.spec.ts.
 // The same checks run against both layouts: the content must be the same and only the order differs.
 const layouts = [
   { key: "a", path: "/portfolio/layout-a/", firstSection: "projects" },
@@ -68,9 +69,13 @@ for (const layout of layouts) {
         await expect(card.getByText(label, { exact: true })).toBeVisible();
       }
       await expect(card).toContainText("$56 total");
-      await expect(card.getByRole("link", { name: "Live Version A" })).toHaveAttribute(
+      await expect(card.getByRole("link", { name: "Live store" })).toHaveAttribute(
         "href",
         "https://jishnumukh.github.io/IS117-brand-studio/",
+      );
+      await expect(card.getByRole("link", { name: "Live Version A" })).toHaveAttribute(
+        "href",
+        "https://jishnumukh.github.io/IS117-brand-studio/tee.html",
       );
       await expect(card.getByRole("link", { name: "Live Version B" })).toHaveAttribute(
         "href",
@@ -233,12 +238,14 @@ test("both layouts show the same case-study text and links", async ({ page }) =>
   expect(await read("/portfolio/layout-a/")).toEqual(await read("/portfolio/layout-b/"));
 });
 
-test("the home page is Layout A and the layout switch links work", async ({ page }) => {
-  await page.goto("/portfolio/");
-  await expect(page.locator("main")).toHaveAttribute("data-layout", "a");
+test("the layout switch links work and lead back to the home page", async ({ page }) => {
+  await page.goto("/portfolio/layout-a/");
   await page.getByRole("link", { name: /Switch to Layout B/ }).first().click();
   await expect(page).toHaveURL(/\/portfolio\/layout-b\/$/);
   await expect(page.locator("main")).toHaveAttribute("data-layout", "b");
+  await page.getByRole("link", { name: "Go to the current home page" }).first().click();
+  await expect(page).toHaveURL(/\/portfolio\/$/);
+  await expect(page.getByRole("heading", { level: 2, name: "IS117 projects" })).toBeAttached();
 });
 
 test("résumé page: readable on a phone, no phone number, links home", async ({ page }) => {
