@@ -25,7 +25,8 @@ function LayoutSwitch({ layout }: { layout: LayoutName }) {
       You are viewing {here.name} ({here.summary}). Same content, different order.{" "}
       <Link href={`/layout-${otherKey}/`}>
         Switch to {other.name} ({other.summary})
-      </Link>
+      </Link>{" "}
+      <Link href="/">Go to the current home page</Link>
     </p>
   );
 }

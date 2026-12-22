@@ -343,3 +343,27 @@ The reviewer's full report is not repeated here. It is quoted above, and every i
 Added on 2026-12-10. This is a new section; the sections above are unchanged, including the lines that say I had not yet tested by hand on a real phone.
 
 I tried the portfolio by hand on an iPhone in Safari, about four days before 2026-12-10, together with the T-shirt store and the tutoring booking site. Nothing broke. This is my own report of a hand check, not an automated test result. The site has changed since then (the group card status, the review issue links and the portfolio card), and I have not rechecked those newest changes on the phone. I have not recorded a keyboard-only or screen reader hand check.
+
+## Later change: new design on the home page
+
+Added on 2026-12-22. This is a new section; the sections above are unchanged and describe the site as it was then.
+
+I moved the portfolio I had been building separately on my computer into this repository, and it is now the home page.
+
+| What | Before | Now |
+| ---- | ------ | --- |
+| Home page | Layout A | The new design. It keeps Layout A's order: work first, then About |
+| Layout A and Layout B | Live at `/layout-a/` and `/layout-b/` | Same links and same design, with a link to the home page added |
+| Course articles | Cards on both layouts | Also on the home page at the same links: `#tshirt`, `#group` and `#portfolio`. All three pages read the same text from `src/data/content.ts` |
+| Other projects | Only listed on the résumé | Case studies for the Robotics Scouting Application, Pathwise and the Hand Gesture Controller |
+| Résumé | Web page only | Web page in the new design, plus a PDF with the phone number removed |
+
+The other project case studies and the PDF answer the two points the reviewer raised twice (see [Retry](#retry)).
+
+**Wording I corrected:** the T-shirt article described the store before its redesign on 2026-12-12 and 2026-12-13. It now says that the store's home page leads into Version B, that Version A is at `tee.html`, and which checks were done on which design.
+
+**Different from the Plan:** the new design uses a condensed display font and an animated background instead of the monospace "technical builder" look. The planned triage workflow is in the About section instead of the header. The target role is still on the first screen.
+
+**Checks:** the "Check and publish" workflow builds the site and runs the browser tests on the home page and on both layouts before it publishes. The new tests cover the three article links on a laptop and a phone, the first screen, sideways scrolling, the phone menu, the keyboard skip link, local links and files, phone numbers on the pages, and an automatic accessibility scan. They found four problems in the new design, which are fixed: list markup, a logo label that did not match its text, a 4 px sideways scroll at 1280 px, and "T-shirt" breaking across two lines (seen in a screenshot).
+
+**Still open:** the new design has not been checked by hand on a real phone, with a screen reader or with a keyboard only, and no classmate has reviewed it yet.
