@@ -69,17 +69,13 @@ for (const layout of layouts) {
         await expect(card.getByText(label, { exact: true })).toBeVisible();
       }
       await expect(card).toContainText("$56 total");
-      await expect(card.getByRole("link", { name: "Live store" })).toHaveAttribute(
+      await expect(card.getByRole("link", { name: "Live Version B" })).toHaveAttribute(
         "href",
         "https://jishnumukh.github.io/IS117-brand-studio/",
       );
       await expect(card.getByRole("link", { name: "Live Version A" })).toHaveAttribute(
         "href",
         "https://jishnumukh.github.io/IS117-brand-studio/tee.html",
-      );
-      await expect(card.getByRole("link", { name: "Live Version B" })).toHaveAttribute(
-        "href",
-        "https://jishnumukh.github.io/IS117-brand-studio/version-b.html",
       );
       await expect(card.getByRole("link", { name: "Code" })).toHaveAttribute("href", TSHIRT_REPO);
     });

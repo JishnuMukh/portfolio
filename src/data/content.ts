@@ -99,7 +99,6 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     links: [
-      { label: "Live store", href: "https://jishnumukh.github.io/IS117-brand-studio/", hint: "home page" },
       {
         label: "Live Version A",
         href: "https://jishnumukh.github.io/IS117-brand-studio/tee.html",
@@ -107,8 +106,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: "Live Version B",
-        href: "https://jishnumukh.github.io/IS117-brand-studio/version-b.html",
-        hint: "facts first",
+        href: "https://jishnumukh.github.io/IS117-brand-studio/",
+        hint: "store home page",
       },
       { label: "Code", href: "https://github.com/JishnuMukh/IS117-brand-studio", hint: "T-shirt repository" },
       {
