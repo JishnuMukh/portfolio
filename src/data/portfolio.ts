@@ -29,7 +29,7 @@ export const socials = {
 
 export const about = {
   lead: "I'm a first-year Enterprise AI student at NJIT, interested in how data and AI help people make better decisions, faster.",
-  body: "Most of what I know about that came from robotics. Across seasons with FRC Team 75 and FTC Team 22126 RoboRaiders, I went from scouting and strategy to serving as Vice President. Along the way I designed and built a mobile scouting app and its Python data pipeline, and built a data-driven picklist process for alliance selection.",
+  body: "Most of what I know about that came from robotics. Across seasons with FRC Team 75 and FTC Team 21226 RoboRaiders, I went from scouting and strategy to serving as Vice President. Along the way I designed and built a mobile scouting app and its Python data pipeline, and built a data-driven picklist process for alliance selection.",
   interests: ["Enterprise AI", "Data analytics", "Machine learning", "Robotics", "STEM outreach"],
 };
 
@@ -257,7 +257,7 @@ export const record: RecordEntry[] = [
   {
     period: "2022 — 2024",
     role: "Strategy Manager",
-    org: "FTC Team 22126 RoboRaiders",
+    org: "FTC Team 21226 RoboRaiders",
     location: "Hillsborough, NJ",
     points: ["Led strategy and scouting across three seasons, coordinating competition preparation and team activities."],
     kind: "work",

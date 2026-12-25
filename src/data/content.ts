@@ -347,7 +347,7 @@ export const resume = {
       ],
     },
     {
-      org: "FTC Team 22126 RoboRaiders",
+      org: "FTC Team 21226 RoboRaiders",
       place: "Hillsborough, NJ",
       role: "Strategy Manager",
       dates: "2022 to 2024",
